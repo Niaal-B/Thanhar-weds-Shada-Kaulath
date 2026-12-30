@@ -1,6 +1,6 @@
 # Thanhar-weds-Shada-Kaulath
 
-Wedding invitation website for Shada Kaulath & Mohammed Thanhar, built with Vite and React.
+Wedding invitation website for Mohammed Thanhar & Shada Kaulath, built with Vite and React.
 
 ## Run it
 

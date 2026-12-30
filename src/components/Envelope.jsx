@@ -5,8 +5,8 @@ import seal from '../assets/seal.webp'
 
 const FOLD = [0.6, 0.02, 0.2, 1]
 
-// Sealed envelope covering the page. onOpen fires as the flaps part, onDone once they are gone.
-export default function Envelope({ onOpen, onDone }) {
+// Sealed envelope covering the page. onTap fires inside the tap itself (browsers only allow sound from there), onOpen as the flaps part, onDone once they are gone.
+export default function Envelope({ onTap, onOpen, onDone }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function Envelope({ onOpen, onDone }) {
   )
 
   return (
-    <motion.div className="envelope" onClick={() => setOpen(true)} animate={{ opacity: open ? 0 : 1 }} transition={{ delay: 1.9, duration: 0.5 }}>
+    <motion.div className="envelope" onClick={() => { if (!open) { onTap(); setOpen(true) } }} animate={{ opacity: open ? 0 : 1 }} transition={{ delay: 1.9, duration: 0.5 }}>
       {flap('bottom', { y: '105%' }, 0.9, 1.3)}
       {flap('top', { rotateX: 178 }, 0.4, 1.2)}
       <motion.button className="seal" disabled={open} aria-label="Open the invitation"
@@ -35,7 +35,7 @@ export default function Envelope({ onOpen, onDone }) {
         <img src={seal} alt="" draggable="false" />
       </motion.button>
       <motion.div className="envelope-text" animate={{ opacity: open ? 0 : 1 }} transition={{ duration: 0.3 }}>
-        <p>{data.bride}<em>&amp;</em>{data.groom}</p>
+        <p>{data.groom}<em>&amp;</em>{data.bride}</p>
         <small>Tap to open</small>
       </motion.div>
     </motion.div>

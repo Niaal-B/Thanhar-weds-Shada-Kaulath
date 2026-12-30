@@ -11,6 +11,9 @@ export const data = {
   dateLong: 'January 17, 2027',
   hijri: '9 Sha’ban 1448 AH',
 
+  // Background song from YouTube, played once the envelope is opened. Empty youtubeId = no music.
+  music: { youtubeId: 'yswHkiAcITI', startSeconds: 0 },
+
   message: 'Your presence and prayers would mean the world to us as we celebrate our wedding.',
   closing: 'Your presence will make our joy complete',
 
@@ -37,5 +40,4 @@ export const data = {
   whatsapp: '', // turns on the RSVP form. Country code + number, digits only
   rsvpBy: '',
   email: '',
-  music: '', // e.g. './music.mp3' after putting the file in /public
 }
