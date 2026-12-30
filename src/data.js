@@ -22,6 +22,9 @@ export const data = {
     link: 'https://maps.app.goo.gl/TQv2n8PJFaYTwAXJA',
   },
 
+  // Designer credit at the very bottom, switched off for now. Put 'niaal._' here to show it.
+  instagram: '',
+
   // [time, title, text]
   schedule: [
     ['10:30 AM', 'Nikah', ''],

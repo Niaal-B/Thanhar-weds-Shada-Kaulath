@@ -225,6 +225,13 @@ function Invitation() {
           <p className="eyebrow">{data.closing}</p>
           {data.email && <><p className="eyebrow">For any questions, please get in touch</p><a href={`mailto:${data.email}`}>{data.email}</a></>}
         </Reveal>
+        {data.instagram && (
+          <a className="credit" href={`https://www.instagram.com/${data.instagram}/`} target="_blank" rel="noreferrer" aria-label={`Invitation designed by ${data.instagram} on Instagram`}>
+            <span>Invitation by</span>
+            <Icon d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.2 6.800h.01" />
+            <span>@{data.instagram}</span>
+          </a>
+        )}
       </footer>
       <Music />
     </>

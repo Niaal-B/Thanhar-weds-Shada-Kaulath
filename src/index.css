@@ -100,12 +100,16 @@ fieldset label { display: inline-flex; align-items: center; gap: 7px; margin: 10
 fieldset input { width: 16px; height: 16px; accent-color: var(--deep); }
 .status:not(:empty) { margin-top: 16px; text-align: center; font-weight: 400; }
 
-footer { background: linear-gradient(160deg, #80602a, var(--panel) 55%, #6d4f20); color: #fffaf0; text-align: center; padding: 60px 24px 80px; }
+footer { background: linear-gradient(160deg, #80602a, var(--panel) 55%, #6d4f20); color: #fffaf0; text-align: center; padding: 60px 24px 22px; }
 footer h2 { color: inherit; margin: 22px 0; font-size: 27px; }
 footer .diamond { background: #ecd394; }
 footer .rule span { background: #dcbf7e; }
 footer .eyebrow { color: #fbf0d6; margin: 22px 0 8px; }
 footer a { color: inherit; }
+.credit { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 44px; padding: 0 10px; font-weight: 400; font-size: 13px; letter-spacing: .05em; text-decoration: none; transition: color .3s; }
+footer .credit { color: #f6e8c8; }
+footer .credit:hover { color: #fff; }
+.credit .icon { width: 15px; height: 15px; }
 .footer-light { width: 80px; margin: auto; }
 .music { position: fixed; z-index: 10; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 47px; height: 47px; border-radius: 50%; display: grid; place-items: center; background: #94702f; color: #fff; box-shadow: 0 3px 12px #0002; }
 .music .icon { width: 21px; height: 21px; }
