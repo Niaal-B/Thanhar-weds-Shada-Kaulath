@@ -12,8 +12,8 @@ const HIDDEN = {
   spin: { opacity: 0, scale: 0, rotate: -180 },
 }
 const SHOWN = { opacity: 1, x: 0, y: 0, scale: 1, scaleX: 1, rotate: 0, filter: 'blur(0px)' }
-const GAP = 160 // ms between one item and the next
-const MAX_WAIT = 1100 // never keep a fast scroller waiting longer than this
+const GAP = 150 // ms between one item and the next
+const MAX_WAIT = 1900 // never keep a fast scroller waiting longer than this
 
 // Shared queue: things that scroll into view together still appear one after another.
 let nextSlot = 0
