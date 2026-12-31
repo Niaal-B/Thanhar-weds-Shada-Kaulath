@@ -15,7 +15,7 @@ export const data = {
   hijri: '9 Sha’ban 1448 AH',
 
   // Background song from YouTube, played once the envelope is opened. Empty youtubeId = no music.
-  music: { youtubeId: 'yswHkiAcITI', startSeconds: 0 },
+  music: { youtubeId: 'yswHkiAcITI', startSeconds: 24 },
 
   message: 'Your presence and prayers would mean the world to us as we celebrate our wedding.',
   closing: 'Your presence will make our joy complete',
@@ -29,7 +29,7 @@ export const data = {
   },
 
   // Designer credit at the very bottom, switched off for now. Put 'niaal._' here to show it.
-  instagram: '',
+  instagram: 'niaal._',
 
   // [time, title, text]
   schedule: [

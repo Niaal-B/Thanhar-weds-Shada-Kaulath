@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { data } from './data.js'
-import { Branch, Garland, Table, Urn, preload } from './components/Art.jsx'
+import { Branch, Chandelier, Garland, Table, Urn, preload } from './components/Art.jsx'
 import Item from './components/Item.jsx'
 import Envelope from './components/Envelope.jsx'
 import { useYouTubeAudio } from './hooks/useYouTubeAudio.js'
@@ -34,6 +34,7 @@ function Hero() {
   return (
     <header className="hero linen">
       <motion.div className="garland" initial={{ y: '-100%' }} animate={{ y: 0 }} transition={{ delay: 0.3, duration: 1.3, ease: EASE }}><Garland /></motion.div>
+      <motion.div className="chandelier" initial={{ y: -90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.8, duration: 1.3, ease: EASE }}><div className="sway"><Chandelier /></div></motion.div>
       <div className="hero-text">
         <Intro at={1.4} as="p" className="bismi" lang="ar" dir="rtl">{data.bismi}</Intro>
         <Intro at={1.8} as="p" className="bismi-meaning">{data.bismiMeaning}</Intro>
@@ -50,6 +51,28 @@ function Hero() {
       </div>
       <motion.div className="table" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6, duration: 1.1, ease: EASE }}><Table /></motion.div>
     </header>
+  )
+}
+
+// Shown at the bottom of the first screen once the opening animation is over, hidden as soon as the guest scrolls.
+function ScrollCue() {
+  const [ready, setReady] = useState(false)
+  const [atTop, setAtTop] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(true), 5600)
+    const onScroll = () => setAtTop(window.scrollY < 40)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { clearTimeout(timer); window.removeEventListener('scroll', onScroll) }
+  }, [])
+  const next = () => document.querySelector('main').scrollIntoView({ behavior: 'smooth' })
+  return (
+    <AnimatePresence>
+      {ready && atTop && (
+        <motion.button className="scroll-cue" onClick={next} initial={{ opacity: 0, y: 16, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 16, x: '-50%' }} transition={{ duration: 0.5, ease: EASE }}>
+          Scroll down<Icon d="M6 5l6 6 6-6M6 12l6 6 6-6" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   )
 }
 
@@ -215,6 +238,7 @@ function Invitation() {
   return (
     <>
       <Hero />
+      <ScrollCue />
       <main><Countdown /><Schedule /><Venue />{data.story.length > 0 && <Story />}{data.faq.length > 0 && <Faq />}{data.whatsapp && <Rsvp />}</main>
       <footer>
         <div>
