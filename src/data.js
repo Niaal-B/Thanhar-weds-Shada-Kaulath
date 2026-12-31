@@ -1,5 +1,8 @@
 // All the wording and details for the invitation live in this file.
 export const data = {
+  bismi: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  bismiMeaning: 'In the name of Allah,\nthe Most Gracious, the Most Merciful',
+
   bride: 'Shada Kaulath',
   brideParents: 'D/o. Iqbal M.P & Shahina S',
   groom: 'Mohammed Thanhar',

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { data } from './data.js'
-import { Branch, Chandelier, Garland, Table, Urn, preload } from './components/Art.jsx'
+import { Branch, Garland, Table, Urn, preload } from './components/Art.jsx'
 import Item from './components/Item.jsx'
 import Envelope from './components/Envelope.jsx'
 import { useYouTubeAudio } from './hooks/useYouTubeAudio.js'
@@ -34,19 +34,19 @@ function Hero() {
   return (
     <header className="hero linen">
       <motion.div className="garland" initial={{ y: '-100%' }} animate={{ y: 0 }} transition={{ delay: 0.3, duration: 1.3, ease: EASE }}><Garland /></motion.div>
-      <motion.div className="chandelier" initial={{ y: -90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1, duration: 1.4, ease: EASE }}><div className="sway"><Chandelier /></div></motion.div>
       <div className="hero-text">
-        <Intro at={2.3} as="p" className="eyebrow">You are invited to</Intro>
-        <Intro at={2.5} as="p" className="eyebrow">the wedding of</Intro>
+        <Intro at={1.4} as="p" className="bismi" lang="ar" dir="rtl">{data.bismi}</Intro>
+        <Intro at={1.8} as="p" className="bismi-meaning">{data.bismiMeaning}</Intro>
+        <Intro at={2.4} as="p" className="eyebrow">You are invited to the wedding of</Intro>
         <h1 aria-label={couple}>
-          <Intro at={2.8} as="span">{data.groom}<small>{data.groomParents}</small></Intro>
-          <Intro at={3.1} as="em">&amp;</Intro>
-          <Intro at={3.4} as="span">{data.bride}<small>{data.brideParents}</small></Intro>
+          <Intro at={2.9} as="span">{data.groom}<small>{data.groomParents}</small></Intro>
+          <Intro at={3.2} as="em">&amp;</Intro>
+          <Intro at={3.5} as="span">{data.bride}<small>{data.brideParents}</small></Intro>
         </h1>
-        <Intro at={4.4}><Rule /></Intro>
-        <Intro at={4.8} as="p" className="hero-date">{data.dateLabel}</Intro>
-        <Intro at={4.95} as="p" className="hijri">{data.hijri}</Intro>
-        <Intro at={5.1} as="p" className="eyebrow venue-line">{data.venue.name} · {data.venue.city}</Intro>
+        <Intro at={4.5}><Rule /></Intro>
+        <Intro at={4.9} as="p" className="hero-date">{data.dateLabel}</Intro>
+        <Intro at={5.05} as="p" className="hijri">{data.hijri}</Intro>
+        <Intro at={5.2} as="p" className="eyebrow venue-line">{data.venue.name} · {data.venue.city}</Intro>
       </div>
       <motion.div className="table" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6, duration: 1.1, ease: EASE }}><Table /></motion.div>
     </header>
@@ -197,7 +197,10 @@ export default function App() {
   const [opened, setOpened] = useState(false)
   const [sealed, setSealed] = useState(true)
   const song = useYouTubeAudio(data.music.youtubeId, data.music.startSeconds)
-  useEffect(preload, [])
+  useEffect(() => {
+    preload()
+    document.fonts?.load('29px Amiri', data.bismi) // ready before the envelope opens
+  }, [])
   return (
     <MotionConfig reducedMotion="user">
       <div className="stage linen">{opened && <Invitation />}</div>
@@ -212,10 +215,9 @@ function Invitation() {
   return (
     <>
       <Hero />
-      <main><Countdown /><Venue /><Schedule />{data.story.length > 0 && <Story />}{data.faq.length > 0 && <Faq />}{data.whatsapp && <Rsvp />}</main>
+      <main><Countdown /><Schedule /><Venue />{data.story.length > 0 && <Story />}{data.faq.length > 0 && <Faq />}{data.whatsapp && <Rsvp />}</main>
       <footer>
         <div>
-          <Item className="footer-light"><Chandelier /></Item>
           <Item as="h2">{couple}</Item>
           <ItemRule />
           <Item as="p" className="eyebrow">{data.closing}</Item>
